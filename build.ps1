@@ -13,7 +13,7 @@ foreach($file in Get-ChildItem $d -Recurse -File -Include *.xaml,*.cs,*.csproj){
  }
  if($file.Name -eq 'LauncherUpdateService.cs'){
   if(!$s.Contains('"isaac-btw/AmericasLauncher"')){throw 'Review upstream updater'}
-  $s=$s.Replace('"isaac-btw/AmericasLauncher"','"'+$Repository+'"').Replace('AmericasLauncher.exe','BaoLauncher.exe').Replace('AmericasLauncher-{escapedTag}','BaoLauncher-{escapedTag}').Replace('AmericasLauncherUpdate','BaoLauncherUpdate')
+  $s=$s.Replace('"isaac-btw/AmericasLauncher"','"'+$Repository+'"').Replace('AmericasLauncher.exe','BaoLauncher.exe').Replace('AmericasLauncher-{escapedTag}','BaoLauncher').Replace('AmericasLauncherUpdate','BaoLauncherUpdate')
   $s=$s.Replace('Downloading update...','Updating...').Replace('Updating... {percent}%','Updating... {Math.Min(85, percent * 85 / 100)}%').Replace('Checking the download...','Updating... 87%').Replace('Extracting update...','Updating... 90%').Replace('Installing update...','Updating... 95%').Replace('Restarting launcher...','Updating... 100%')
  }
  [IO.File]::WriteAllText($file.FullName,$s)
