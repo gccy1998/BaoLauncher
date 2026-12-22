@@ -42,10 +42,13 @@ jobs:
           $source=(Get-ChildItem upstream -Directory | Select-Object -First 1).FullName
           New-Item -ItemType Directory packages | Out-Null
           ./build.ps1 $source $env:TAG $env:GITHUB_REPOSITORY "$pwd/packages/out"
+          Copy-Item Installation-Guide.html packages/Installation-Guide.html
           Copy-Item upstream.zip packages/upstream-source.zip
       - uses: actions/upload-artifact@v4
         with:
-          path: packages/*.zip
+          path: |
+            packages/*.zip
+            packages/Installation-Guide.html
           name: release
   publish:
     needs: [check, build]
@@ -61,4 +64,4 @@ jobs:
           TAG: ${{ needs.check.outputs.tag }}
         run: |
           mv "BaoLauncher-$TAG-win-x64.zip" BaoLauncher-win-x64.zip
-          gh release create "$TAG" BaoLauncher-win-x64.zip upstream-source.zip --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title "BaoLauncher" --notes "Download BaoLauncher-win-x64.zip, extract it and open BaoLauncher.exe."
+          gh release create "$TAG" BaoLauncher-win-x64.zip Installation-Guide.html upstream-source.zip --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title "BaoLauncher" --notes "[Download the illustrated installation guide](https://github.com/gccy1998/BaoLauncher/releases/latest/download/Installation-Guide.html) and open it in your browser. Download BaoLauncher-win-x64.zip, extract it and open BaoLauncher.exe."
