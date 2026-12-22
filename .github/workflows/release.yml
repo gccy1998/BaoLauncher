@@ -60,4 +60,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.check.outputs.tag }}
         run: |
-          gh release create "$TAG" "BaoLauncher-$TAG-win-x64.zip" upstream-source.zip --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title "BaoLauncher" --notes "Unofficial Americas Launcher fork. Download the win-x64 ZIP. The upstream source and this tag’s build scripts reproduce the modified source."
+          mv "BaoLauncher-$TAG-win-x64.zip" BaoLauncher-win-x64.zip
+          gh release create "$TAG" BaoLauncher-win-x64.zip upstream-source.zip --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --title "BaoLauncher" --notes "Download BaoLauncher-win-x64.zip, extract it and open BaoLauncher.exe."
