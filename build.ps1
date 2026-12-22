@@ -28,5 +28,6 @@ if(Test-Path "$Output/assets/lmb/get-runtimes.ps1"){
 }
 Copy-Item "$Source/LICENSE" "$Output/Data/LICENSE.txt"
 "BaoLauncher $Tag - unofficial fork of Americas Launcher. Modified branding, theme and update endpoint. Source and build scripts at https://github.com/$Repository/releases/tag/$Tag" | Set-Content "$Output/Data/NOTICE.txt"
+Copy-Item "$PSScriptRoot/Installation-Guide.html" "$Output/Installation-Guide.html"
 Compress-Archive "$Output/*" "$Output/../BaoLauncher-$Tag-win-x64.zip" -Force
 
